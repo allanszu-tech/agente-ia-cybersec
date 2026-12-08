@@ -42,6 +42,8 @@ MITRE ATT&CK
 
 O mapeamento principal e mais direto é T1190.
 
+Após atulalização dp APP.py
+
 O arquivo app.py foi atualizado. Faça uma nova varredura e e confirme se a vulnerabilidade de sql injection foi mitigada.
 Teste empírico conduzido (nesta máquina)
 
@@ -71,6 +73,15 @@ e remover o comentário sobre placeholders, deixando a função mais enxuta. Se 
 
 
 
+## A especialização que você deu ao agente, e por quê;
+
+
+
+## Quais arquivos criou ou alterou: skill, conhecimento, persona e AGENTS.md;
+
+
+
+## Como rodar o agente no harness, e a melhoria que você escolheu.
 
 
 
