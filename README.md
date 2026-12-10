@@ -69,19 +69,31 @@ python
 query = "SELECT * FROM usuarios WHERE username = ? AND password = ?"
 
 
-e remover o comentário sobre placeholders, deixando a função mais enxuta. Se quiser, posso aplicar esse ajuste.
 
 
 
-## A especialização que você deu ao agente, e por quê;
+### A especialização que você deu ao agente, e por quê;
+
+Criei uma especialização em segurança de informação para proteção de servidores linux baseados em distribuição debian. Aamotivação é que o pessoalistala servidare dexiandao a configuração padaão. Neste configuração o sistema operacional nao está com  preteçãod como firewall, ativados porpadrão. 
 
 
 
-## Quais arquivos criou ou alterou: skill, conhecimento, persona e AGENTS.md;
+### Quais arquivos criou ou alterou: skill, conhecimento, persona e AGENTS.md;
+
+Criado o skill hardening-debian
+
+
+Criado o knownledge hardening-debian.md
+
+
+Adicionada uma nova persona persona-herdeningdebian.md
 
 
 
-## Como rodar o agente no harness, e a melhoria que você escolheu.
+Para o AGENTS.md a nova skill foi acrescentada à lista de segurança.
+
+
+### Como rodar o agente no harness, e a melhoria que você escolheu.
 
 
 
