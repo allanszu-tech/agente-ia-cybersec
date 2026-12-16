@@ -85,6 +85,30 @@ Criado o skill hardening-debian
 
 Criado o knownledge hardening-debian.md
 
+# Base de Conhecimento: Hardening SSH e Mapeamento MITRE ATT&CK
+
+## Referências de Técnicas MITRE ATT&CK Aplicadas a SSH
+
+- **T1110 — Brute Force:** Tentativas repetidas de adivinhação de senhas ou credenciais contra o serviço SSH.
+  - *Configurações relacionadas:* `PasswordAuthentication yes`, `PermitEmptyPasswords yes`, `MaxAuthTries` elevado ou `LoginGraceTime` longo.
+  - *Correção indicada:* Priorizar autenticação por chave pública (`PubkeyAuthentication yes`), desativar senhas quando aplicável (`PasswordAuthentication no`), manter `PermitEmptyPasswords no` e reduzir `MaxAuthTries` (ex.: `3`) e `LoginGraceTime` (ex.: `30`).
+- **T1078 — Valid Accounts:** Uso de contas válidas (locais, privilegiadas ou comprometidas) para acesso inicial, persistência ou escalonamento.
+  - *Configurações relacionadas:* `PermitRootLogin yes` ou `prohibit-password` sem necessidade de acesso direto a `root`, além da ausência de `AllowUsers` / `AllowGroups`.
+  - *Correção indicada:* Definir `PermitRootLogin no` (acessando com usuário padrão e elevando via `sudo`) e restringir quem pode autenticar via SSH com `AllowUsers` ou `AllowGroups`.
+- **T1021.004 — Remote Services: SSH:** Movimentação lateral e execução remota via sessões ou túneis SSH.
+  - *Configurações relacionadas:* `AllowTcpForwarding yes`, `AllowAgentForwarding yes`, `X11Forwarding yes` ou `PermitTunnel yes` habilitados sem necessidade operacional.
+  - *Correção indicada:* Desabilitar recursos não utilizados no servidor (`X11Forwarding no`, `PermitTunnel no`, e avaliar `AllowTcpForwarding no` / `AllowAgentForwarding no` conforme o caso de uso).
+- **T1098.004 — Account Manipulation: SSH Authorized Keys:** Inserção ou alteração de chaves em `authorized_keys` para persistência.
+  - *Configurações relacionadas:* Permissões permissivas em `~/.ssh` ou `authorized_keys`, falta de restrição de contas (`AllowUsers`/`AllowGroups`) ou ausência de auditoria de alterações em chaves autorizadas.
+  - *Correção indicada:* Restringir contas habilitadas no SSH, revisar chaves autorizadas periodicamente e exigir permissões restritas em diretórios e arquivos de chaves.
+
+## Boas Práticas de Configuração (`sshd_config` / `sshd_config.d/*.conf`)
+
+- No Debian 12, arquivos em `/etc/ssh/sshd_config.d/*.conf` são incluídos e podem sobrescrever diretivas anteriores; `sshd -T` reflete a configuração efetiva após inclusão e ordem de leitura.
+- Antes de aplicar mudanças manualmente em produção, valide a sintaxe com `sshd -t` e mantenha uma sessão ativa de contingência para evitar bloqueio acidental.
+
+
+
 
 Adicionada uma nova persona persona-herdeningdebian.md
 
