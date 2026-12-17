@@ -119,6 +119,9 @@ Adicionada uma nova persona persona-herdeningdebian.md
 
 Para o AGENTS.md a nova skill foi acrescentada à lista de segurança.
 
+<img width="821" height="354" alt="agents2" src="https://github.com/user-attachments/assets/b4cc52b8-63be-4740-af4f-6e8ff6535a90" />
+
+
 <img width="1283" height="265" alt="agents" src="https://github.com/user-attachments/assets/052b862c-9af9-4a0c-8438-38bb9ee923ef" />
 
 
