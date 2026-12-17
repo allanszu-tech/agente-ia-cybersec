@@ -80,7 +80,9 @@ Criei uma especialização em segurança de informação para proteção de serv
 
 ### Quais arquivos criou ou alterou: skill, conhecimento, persona e AGENTS.md;
 
-Criado o skill hardening-debian
+Criado o skill hardening-debian-ssh
+
+<img width="1223" height="708" alt="skill" src="https://github.com/user-attachments/assets/068e76b0-3830-42a7-892d-8181bf7696c4" />
 
 
 Criado o knownledge hardening-debian.md
@@ -112,13 +114,19 @@ Criado o knownledge hardening-debian.md
 
 Adicionada uma nova persona persona-herdeningdebian.md
 
+<img width="1676" height="718" alt="persona1" src="https://github.com/user-attachments/assets/eb8a8293-d917-48b4-9e2e-323382c1b89a" />
 
 
 Para o AGENTS.md a nova skill foi acrescentada à lista de segurança.
 
+<img width="1283" height="265" alt="agents" src="https://github.com/user-attachments/assets/052b862c-9af9-4a0c-8438-38bb9ee923ef" />
+
+
 
 ### Como rodar o agente no harness, e a melhoria que você escolheu.
 
+O harness que estou usando é o Hermes com a melhoria escolhida de fazer um agente para fornecer recomendações para mitigar possíveis riscos, impactos  de vulnerabilidades e prevenção de segurança na configuração de ssh. Estas melhorias ajudam o usuário a verificar a configuração do serviço de servidor ssh, de forma a manter o sshd seguro de ciber ataques.
+Para rodar o agente pedimos para que ele atue como um especialista de auditoria de ssh para verificar a configuração do arquivo ssh_config. O agente vai ajudar a verificar falhas já conhecidas e recomendação para aumentar a segurança e diminuir a exposição a vulnerabilidades expostas na internet.
 
 
 
