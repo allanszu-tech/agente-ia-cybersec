@@ -80,12 +80,12 @@ Criei uma especialização em segurança de informação para proteção de serv
 
 ### Quais arquivos criou ou alterou: skill, conhecimento, persona e AGENTS.md;
 
-Criado o skill hardening-debian-ssh
+**Criado o skill hardening-debian-ssh**
 
 <img width="1223" height="708" alt="skill" src="https://github.com/user-attachments/assets/068e76b0-3830-42a7-892d-8181bf7696c4" />
 
 
-Criado o knownledge hardening-debian.md
+**Criado o knownledge hardening-debian.md**
 
 # Base de Conhecimento: Hardening SSH e Mapeamento MITRE ATT&CK
 
@@ -112,12 +112,12 @@ Criado o knownledge hardening-debian.md
 
 
 
-Adicionada uma nova persona persona-herdeningdebian.md
+**Adicionada uma nova persona persona-herdeningdebian.md**
 
 <img width="1676" height="718" alt="persona1" src="https://github.com/user-attachments/assets/eb8a8293-d917-48b4-9e2e-323382c1b89a" />
 
 
-Para o AGENTS.md a nova skill foi acrescentada à lista de segurança.
+**Para o AGENTS.md a nova skill foi acrescentada à lista de segurança.**
 
 <img width="821" height="354" alt="agents2" src="https://github.com/user-attachments/assets/b4cc52b8-63be-4740-af4f-6e8ff6535a90" />
 
