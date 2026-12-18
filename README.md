@@ -153,9 +153,11 @@ O sshd é o daemon responsável por gerenciar conexões criptografadas via proto
 **Para o AGENTS.md a nova skill foi acrescentada à lista de segurança.**
 <br>
 <br>
+<img width="1198" height="716" alt="agents3" src="https://github.com/user-attachments/assets/217dd31c-1100-44a0-b724-75b6d8c705e7" />
+<br>
+
 
 <<img width="821" height="354" alt="agents2" src="https://github.com/user-attachments/assets/b4cc52b8-63be-4740-af4f-6e8ff6535a90" />
-
 
 
 <br>
@@ -175,5 +177,112 @@ O sshd é o daemon responsável por gerenciar conexões criptografadas via proto
 O harness que estou usando é o Hermes com a melhoria escolhida de fazer um agente para fornecer recomendações para mitigar possíveis riscos, impactos  de vulnerabilidades e prevenção de segurança na configuração de ssh. Estas melhorias ajudam o usuário a verificar a configuração do serviço de servidor ssh, de forma a manter o sshd seguro de ciber ataques.
 Para rodar o agente pedimos para que ele atue como um especialista de auditoria de ssh para verificar a configuração do arquivo ssh_config. O agente vai ajudar a verificar falhas já conhecidas e recomendação para aumentar a segurança e diminuir a exposição a vulnerabilidades expostas na internet.
 
+**Resultado da execuções do agente**
 
+```
+Auditoria de SSH no desktop — somente recomendações. Não alterei nenhuma configuração e não executei comandos de serviço; apenas li o que era legível.
+
+O que eu consegui ver
+
+- sshd em execução (PID 986), Debian 12.15, OpenSSH 9.2, porta 2022 e /etc/ssh/sshd_config.d vazio.
+- O /etc/ssh/sshd_config ativo não é legível pela minha conta (permissão restrita). Usei o backup /etc/ssh/sshd_config.20251210 (10/12/2025, 3.227 bytes) como base.
+  O ativo tem 3.309 bytes e data 09/09/2026, então pode haver diferenças ou blocos Match. As recomendações abaixo partem do backup e dos padrões do OpenSSH 9.2;
+  valide no ativo antes de aplicar.
+- A permissão restrita do ativo é adequada.
+
+Recomendações
+
+0. Se você não usa acesso remoto ao desktop, desabilite o serviço e feche a porta. A configuração mais segura é não expor o SSH. Se usa, siga abaixo.
+
+Alta
+
+1. Autenticação por chave, sem senha
+- No backup, PasswordAuthentication está comentado (padrão yes); KbdInteractiveAuthentication já é no.
+- Recomendação: PasswordAuthentication no, mantendo KbdInteractiveAuthentication no e UsePAM yes (se precisar de conta/sessão PAM). Isso fecha o caminho de senha.
+- Por que: reduz força bruta e password spraying. MITRE T1110.001/.003 e T1078.003.
+- Cuidado: teste o login por chave em uma nova sessão antes de desabilitar senha; mantenha a sessão atual e acesso console. Se precisar de senha para alguns
+  usuários, não desabilitar globalmente: use Match ou uma conta separada. MaxAuthTries não bloqueia IP; para brute force persistente, considere rate
+  limiting/fail2ban fora do sshd.
+
+2. Root
+- No backup, PermitRootLogin está comentado (padrão prohibit-password: root pode entrar por chave, não por senha).
+- Recomendação: PermitRootLogin no, usando usuário comum + sudo. Se você depende de root por chave, mantenha prohibit-password e documente; nunca yes.
+- MITRE T1078.003.
+- Cuidado: se seu único acesso é root por chave, isso pode te bloquear. Garanta usuário sudo e console antes.
+
+3. Contas permitidas
+- No backup não há AllowUsers/AllowGroups: qualquer conta válida pode tentar entrar.
+- Recomendação: AllowUsers seuusuario (ex.: allan) ou AllowGroups grupo. Inclua administrador e contas de automação/backup.
+- MITRE T1078.003.
+- Cuidado: teste uma nova sessão; uma lista errada bloqueia o acesso. Não inclua root se possível.
+
+Média
+
+4. X11
+- No backup, X11Forwarding yes.
+- Recomendação: X11Forwarding no, a menos que use ssh -X para aplicativos gráficos. MITRE T1021.004.
+- Cuidado: teste os apps que dependem de X11 antes de desabilitar.
+
+5. Encaminhamento
+- No backup, AllowTcpForwarding e AllowAgentForwarding estão comentados (padrão yes); PermitTunnel no.
+- Recomendação: AllowAgentForwarding no sempre. AllowTcpForwarding no se não usar túneis/SOCKS/VS Code Remote; se usar, mantenha e restrinja por usuário/Match
+  quando possível. MITRE T1572, T1021.004 e T1552.004 (agente).
+- Cuidado: túneis podem ser necessários para trabalho remoto; teste antes.
+
+6. Limites de autenticação e sessão
+- No backup: MaxAuthTries 6, LoginGraceTime 120s, ClientAliveInterval 0, ClientAliveCountMax 3, MaxSessions 10.
+- Recomendação: MaxAuthTries 3, LoginGraceTime 30 (ou 60 se MFA/cliente lento), ClientAliveInterval 300 com CountMax 3 (ou 600/2), MaxSessions 2-5 se não usar
+  multiplex/IDE. MITRE T1110 para os limites de autenticação; sessão ociosa reduz a janela de uso de T1078.
+- Cuidado: clientes lentos, MFA e multiplex podem falhar; teste.
+
+7. Log
+- No backup, LogLevel INFO (comentado).
+- Recomendação: LogLevel VERBOSE para auditoria (registra fingerprints de chaves), com retenção/centralização; evite DEBUG em produção. MITRE T1562.003 (mapa
+  aproximado).
+- Cuidado: volume de logs.
+
+8. Exposição e porta
+- No backup, Port 2022 e ListenAddress comentado (todas as interfaces, IPv4/IPv6).
+- Recomendação: a porta não padrão reduz ruído, mas não é controle de segurança. Se SSH é só para LAN/VPN, use ListenAddress nesse endereço e/ou firewall; se
+  precisa de internet, mantenha 2022 e dependa de chave + limites. MITRE T1046 para exposição/scaneamento.
+- Cuidado: mudar porta/interface exige atualizar clientes/firewall; não feche a porta antes de ter acesso alternativo.
+
+Baixa / confirmar
+
+9. Criptografia: sem Ciphers/MACs/KexAlgorithms, o OpenSSH 9.2 usa padrões modernos. Não adicione algoritmos fracos; se precisar de cliente legado, use Match para
+   esse cliente. MITRE T1573/T1573.001 se fraco. Confirme com ssh -Q (operador).
+10. Permissões de chave: StrictModes yes (padrão). Confirme ~/.ssh 700, authorized_keys 600 e home não gravável por grupo/outros; se estiver frouxo, T1098.004.
+    Corrija as permissões (operador).
+11. Senhas vazias: PermitEmptyPasswords no (padrão). Confirme que nenhuma conta tem senha vazia. MITRE T1078.003/T1110.
+12. Opcional: Banner com aviso legal (não é controle), MaxSessions baixo, SFTP com internal-sftp se não precisar do sftp-server, e manter Ed25519 como host key
+    primário (RSA/ECDSA ok para compatibilidade). Não regenere host keys sem motivo.
+
+Observação de cliente (fora do servidor)
+
+- /etc/ssh/config.allan usa ProxyCommand ssh root@octans... e ForwardAgent yes para 10.200.69.20 e 10.200.0.15. ForwardAgent expõe seu agente ao host salt; prefira
+  ProxyJump e um usuário não-root no salt. MITRE T1021.004/T1552.004. Isso é configuração de cliente, não do servidor.
+
+Como aplicar com segurança (referência manual; eu não executei)
+
+- Backup: sudo cp -a /etc/ssh/sshd_config /etc/ssh/sshd_config.bak.$(date +%F)
+- Prefira um drop-in em /etc/ssh/sshd_config.d/99-audit.conf: o Include está no topo, então os drop-ins têm precedência e a reversão é simples.
+- Valide: sudo sshd -t; depois sudo sshd -T | grep -Ei 'permitrootlogin|passwordauthentication|allowusers|x11forwarding|allowtcpforwarding|allowagentforwarding'.
+- Mantenha a sessão atual aberta; abra uma nova sessão SSH e teste o login antes de recarregar. Recarregue com sudo systemctl reload ssh (Debian usa ssh.service);
+  use restart só se necessário.
+- Rollback: remova o drop-in (ou restaure o backup) e sudo systemctl reload ssh.
+- Não feche portas nem desabilite o serviço antes de ter acesso console/out-of-band.
+
+O que não fiz
+
+- Não alterei arquivos, não executei sshd/systemctl e não feche portas. Só li o backup e os diretórios; o ativo é restrito.
+- Se houver blocos Match no ativo, os valores efetivos variam por usuário/endereço; valide com sudo sshd -T -C user=...,host=...,addr=...
+- Se colar o conteúdo do ativo (sudo cat /etc/ssh/sshd_config) ou a saída de sudo sshd -T, eu ajusto as recomendações aos valores efetivos.
+```
+
+
+**Imagem do resultado obtida através do Hermes**
+
+Objetivo alcançado com sucesso!!
+
+<img width="1337" height="617" alt="Resultado_SSH_Hermes" src="https://github.com/user-attachments/assets/58999b47-51c8-4e59-bc01-3a2adaeb8128" />
 
