@@ -77,14 +77,16 @@ query = "SELECT * FROM usuarios WHERE username = ? AND password = ?"
 
 
 
+<br>
 
 ### A especialização que você deu ao agente, e por quê;
 <br>
 
+Criei um agente especializado em segurança da informação focado na proteção do serviço SSH em servidores Linux baseados na distribuição Debian.
+A motivação para esse projeto surgiu ao observar que muitos administradores mantêm as configurações padrão após instalar o sistema operacional.
+Nesse cenário inicial, mecanismos essenciais de defesa — como regras de firewall — não vêm ativados, deixando o ambiente exposto.
+O sshd é o daemon responsável por gerenciar conexões criptografadas via protocolo SSH, permitindo o acesso ao shell interativo e a transferência segura de arquivos. Como suasconfiguraçoões ficam registradas no arquivo sshd_config, este agente foi desenvolvido para recomendar boas práticas de hardening nesse arquivo, garantindo o mais alto nível de segurança possível para as conexões remotas de entrada e saída do servidor.
 
-Criei uma especialização em segurança de informação para proteção de servidores linux baseados em distribuição debian. Aamotivação é que o pessoalistala servidare dexiandao a configuração padaão. Neste configuração o sistema operacional nao está com  preteçãod como firewall, ativados porpadrão. 
-
-<br>
 
 ### Quais arquivos criou ou alterou: skill, conhecimento, persona e AGENTS.md;
 
