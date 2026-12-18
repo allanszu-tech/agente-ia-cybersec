@@ -47,9 +47,13 @@ MITRE ATT&CK
 - T1078 – Valid Accounts (Initial Access / Lateral Movement): o ataque consegue se autenticar "como" outra conta, tornando-se um usuário válido do sistema.
 
 O mapeamento principal e mais direto é T1190.
+```
 
-Após atulalização dp APP.py
 
+**Após atualização do APP.py**
+
+
+```
 O arquivo app.py foi atualizado. Faça uma nova varredura e e confirme se a vulnerabilidade de sql injection foi mitigada.
 Teste empírico conduzido (nesta máquina)
 
