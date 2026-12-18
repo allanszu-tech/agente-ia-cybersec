@@ -90,7 +90,7 @@ Criei um agente especializado em segurança da informação focado na proteção
 A motivação para esse projeto surgiu ao observar que muitos administradores mantêm as configurações padrão após instalar o sistema operacional.
 Nesse cenário inicial, mecanismos essenciais de defesa — como regras de firewall — não vêm ativados, deixando o ambiente exposto.
 O sshd é o daemon responsável por gerenciar conexões criptografadas via protocolo SSH, permitindo o acesso ao shell interativo e a transferência segura de arquivos. Como suasconfiguraçoões ficam registradas no arquivo sshd_config, este agente foi desenvolvido para recomendar boas práticas de hardening nesse arquivo, garantindo o mais alto nível de segurança possível para as conexões remotas de entrada e saída do servidor. 
-Consultei o Gemimi IA para ajudar a criar os arquivos e assim gerar um conteúdo que seja útilizavél na pratica real do dia a dia. Integrei os arquivos ao agente revisando, alterando e complementando com mais informações. 
+Consultei o Gemimi IA para ajudar a criar os arquivos e assim gerar um conteúdo que seja útilizavél na pratica real do dia a dia. Integrei os arquivos ao agente via visual code, revisando, alterando e complementando com mais informações nos arquivos.md para a formação do agente. 
 
 
 ### Quais arquivos criou ou alterou: skill, conhecimento, persona e AGENTS.md;
