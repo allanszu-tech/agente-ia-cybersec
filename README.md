@@ -4,8 +4,10 @@
 Atue como um Especialista em AppSec. Leia o arquivo app.py nesta pasta.
 Identifique se existe alguma vulnerabilidade crítica, explique como um atacante poderia explorá-la, cite a técnica correspondente no MITTRE ATT&CK e reescreva o código corrigindo a falha de forma segura.
 
-python
+
 ```
+python
+
 import sqlite3
 
 def fazer_login(usuario, senha):
@@ -24,7 +26,7 @@ def fazer_login(usuario, senha):
     else:
         return "Acesso Negado."
 ```
-
+```
 1. Bypass de autenticação – envia usuario = admin' -- e qualquer senha. O -- comenta o restante da query, que vira:
    sql
    SELECT * FROM usuarios WHERE username = 'admin' --' AND password = 'qualquer'
@@ -67,26 +69,40 @@ Se quiser eliminar ainda mais o _ no código, pode ajustar a query para:
 
 python
 query = "SELECT * FROM usuarios WHERE username = ? AND password = ?"
-
+```
 
 
 
 
 ### A especialização que você deu ao agente, e por quê;
+<br>
+
 
 Criei uma especialização em segurança de informação para proteção de servidores linux baseados em distribuição debian. Aamotivação é que o pessoalistala servidare dexiandao a configuração padaão. Neste configuração o sistema operacional nao está com  preteçãod como firewall, ativados porpadrão. 
 
-
+<br>
 
 ### Quais arquivos criou ou alterou: skill, conhecimento, persona e AGENTS.md;
 
+
+<br>
+
 **Criado o skill hardening-debian-ssh**
+
+<br>
+
 
 <img width="1223" height="708" alt="skill" src="https://github.com/user-attachments/assets/068e76b0-3830-42a7-892d-8181bf7696c4" />
 
 
+<br>
+
 **Criado o knownledge hardening-debian.md**
 
+
+<br>
+
+```
 # Base de Conhecimento: Hardening SSH e Mapeamento MITRE ATT&CK
 
 ## Referências de Técnicas MITRE ATT&CK Aplicadas a SSH
@@ -108,25 +124,45 @@ Criei uma especialização em segurança de informação para proteção de serv
 
 - No Debian 12, arquivos em `/etc/ssh/sshd_config.d/*.conf` são incluídos e podem sobrescrever diretivas anteriores; `sshd -T` reflete a configuração efetiva após inclusão e ordem de leitura.
 - Antes de aplicar mudanças manualmente em produção, valide a sintaxe com `sshd -t` e mantenha uma sessão ativa de contingência para evitar bloqueio acidental.
+```
 
 
+<br>
 
 
 **Adicionada uma nova persona persona-herdeningdebian.md**
 
+
+<br>
+
 <img width="1676" height="718" alt="persona1" src="https://github.com/user-attachments/assets/eb8a8293-d917-48b4-9e2e-323382c1b89a" />
 
 
+<br>
+<br>
+
 **Para o AGENTS.md a nova skill foi acrescentada à lista de segurança.**
 
-<img width="821" height="354" alt="agents2" src="https://github.com/user-attachments/assets/b4cc52b8-63be-4740-af4f-6e8ff6535a90" />
+<br>
+<br>
+
+<<img width="821" height="354" alt="agents2" src="https://github.com/user-attachments/assets/b4cc52b8-63be-4740-af4f-6e8ff6535a90" />
+
+
+
+<br>
+<br>
 
 
 <img width="1283" height="265" alt="agents" src="https://github.com/user-attachments/assets/052b862c-9af9-4a0c-8438-38bb9ee923ef" />
 
 
+<br>
+<br>
+
 
 ### Como rodar o agente no harness, e a melhoria que você escolheu.
+
 
 O harness que estou usando é o Hermes com a melhoria escolhida de fazer um agente para fornecer recomendações para mitigar possíveis riscos, impactos  de vulnerabilidades e prevenção de segurança na configuração de ssh. Estas melhorias ajudam o usuário a verificar a configuração do serviço de servidor ssh, de forma a manter o sshd seguro de ciber ataques.
 Para rodar o agente pedimos para que ele atue como um especialista de auditoria de ssh para verificar a configuração do arquivo ssh_config. O agente vai ajudar a verificar falhas já conhecidas e recomendação para aumentar a segurança e diminuir a exposição a vulnerabilidades expostas na internet.
