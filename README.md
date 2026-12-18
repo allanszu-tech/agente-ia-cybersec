@@ -89,7 +89,8 @@ query = "SELECT * FROM usuarios WHERE username = ? AND password = ?"
 Criei um agente especializado em segurança da informação focado na proteção do serviço SSH em servidores Linux baseados na distribuição Debian.
 A motivação para esse projeto surgiu ao observar que muitos administradores mantêm as configurações padrão após instalar o sistema operacional.
 Nesse cenário inicial, mecanismos essenciais de defesa — como regras de firewall — não vêm ativados, deixando o ambiente exposto.
-O sshd é o daemon responsável por gerenciar conexões criptografadas via protocolo SSH, permitindo o acesso ao shell interativo e a transferência segura de arquivos. Como suasconfiguraçoões ficam registradas no arquivo sshd_config, este agente foi desenvolvido para recomendar boas práticas de hardening nesse arquivo, garantindo o mais alto nível de segurança possível para as conexões remotas de entrada e saída do servidor.
+O sshd é o daemon responsável por gerenciar conexões criptografadas via protocolo SSH, permitindo o acesso ao shell interativo e a transferência segura de arquivos. Como suasconfiguraçoões ficam registradas no arquivo sshd_config, este agente foi desenvolvido para recomendar boas práticas de hardening nesse arquivo, garantindo o mais alto nível de segurança possível para as conexões remotas de entrada e saída do servidor. 
+Consultei o Gemimi IA para ajudar a criar os arquivos e assim gerar um conteúdo que seja útilizavél na pratica real do dia a dia. Integrei os arquivos ao agente revisando, alterando e complementando com mais informações. 
 
 
 ### Quais arquivos criou ou alterou: skill, conhecimento, persona e AGENTS.md;
@@ -282,7 +283,7 @@ O que não fiz
 
 **Imagem do resultado obtida através do Hermes**
 
-Objetivo alcançado com sucesso!!
+Objetivo alcançado com sucesso!! Com as aulas e orientações do curso consegui criar um agente que podem me ajudar no meu cotidiano. Entendi como criar agentes de cibersegurança e agora é partir para a prática de criação de agentess em outras plataformas buscando automatização de tarefas.
 
 <img width="1337" height="617" alt="Resultado_SSH_Hermes" src="https://github.com/user-attachments/assets/58999b47-51c8-4e59-bc01-3a2adaeb8128" />
 
