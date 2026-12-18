@@ -1,5 +1,9 @@
 # agente-ia-cybersec
+<br>
 
+
+**Reproduçãoda aula sobre o app.py**
+<br>
 
 Atue como um Especialista em AppSec. Leia o arquivo app.py nesta pasta.
 Identifique se existe alguma vulnerabilidade crítica, explique como um atacante poderia explorá-la, cite a técnica correspondente no MITTRE ATT&CK e reescreva o código corrigindo a falha de forma segura.
@@ -84,23 +88,24 @@ Criei uma especialização em segurança de informação para proteção de serv
 
 ### Quais arquivos criou ou alterou: skill, conhecimento, persona e AGENTS.md;
 
-
 <br>
 
 **Criado o skill hardening-debian-ssh**
-
+<br>
 <br>
 
 
 <img width="1223" height="708" alt="skill" src="https://github.com/user-attachments/assets/068e76b0-3830-42a7-892d-8181bf7696c4" />
-
-
+<br>
 <br>
 
 **Criado o knownledge hardening-debian.md**
-
-
 <br>
+<br>
+
+
+
+
 
 ```
 # Base de Conhecimento: Hardening SSH e Mapeamento MITRE ATT&CK
@@ -136,13 +141,10 @@ Criei uma especialização em segurança de informação para proteção de serv
 <br>
 
 <img width="1676" height="718" alt="persona1" src="https://github.com/user-attachments/assets/eb8a8293-d917-48b4-9e2e-323382c1b89a" />
-
-
 <br>
 <br>
 
 **Para o AGENTS.md a nova skill foi acrescentada à lista de segurança.**
-
 <br>
 <br>
 
